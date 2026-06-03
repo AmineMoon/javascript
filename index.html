@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href= "style.css"> 
+    <title>Home</title>
+</head>
+<body>
+    <!--  
+    <form>
+
+   <h1>Temprature conversion</h1>
+     <input type="number" id="num" placeholder="enter  number" value="0">
+     <br>
+    <input type="radio" id="radio_v" name="unit">
+    <label for="radio_v">celsius 😎</label>
+    <br>
+     <input type="radio" id="radio_f" name="unit">
+    <label for="radio_f">fcelsuis 😎</label>
+    <br>
+    <button  type="button" onclick="process()">process</button>
+       <p id="result">Unit : </p>
+   </form>
+     -->
+   <form >   
+      <h1>Calculation process</h1>
+       <h5>Select operator</h5>
+       <select id="operator">
+    <option value="+">Addition (+)</option>
+    <option value="-">Subtraction (-)</option>
+    <option value="*">Multiplication (×)</option>
+    <option value="/">Division (÷)</option>
+       </select>
+
+       <br><br>
+
+       <input type="number" id="f_n" >
+         <input type="number" id="s_n" >
+         <button type="button" id="submit" onclick="calculation()">calculate</button>
+         
+          <p id="result">result:</p>
+   </form>
+
+
+
+  <script src="main.js"></script>
+</body>
+</html>
+
+ 

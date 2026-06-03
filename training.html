@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     
+    <style>
+        .subscribe{
+            border : none;
+            background-color: rgb(230, 23, 71);
+            padding: 5px , 3px ,2px ,4px;
+            color: aliceblue;
+            border-radius: 10px;
+            font-family:  bold;
+        }
+    </style>
+    <H1>Welcome to youtube channel</H1>
+    <button class="subscribe" onclick="subscription()" >subscribe</button>
+    
+  
+
+   <h1>Buy what you want from your shore</h1>
+
+   <input type="number" placeholder="select the price" class="T_C">
+   <button  onclick="total_cost()">execute</button>
+   <p class="result"></p>
+    <script>
+        function total_cost(){
+            const total = Number(document.querySelector('.T_C').value);
+             
+            if(total<40){
+                total = total+10;
+            }
+            document.querySelector('result').innerHTML = " the total price is " + " $" + total 
+        }
+ 
+    function subscription(){
+        let su =  document.querySelector('.subscribe');
+        if(su.innerText === 'subscribe'){
+            su.innerText = 'subscribed';
+        } else{
+            su.innerHTML = 'subscribe';
+     }
+    }
+  
+   </script>
+
+
+</body>
+</html>

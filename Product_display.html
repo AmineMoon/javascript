@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Products</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container py-5">
+
+  <h3 class="mb-4">Products</h3>
+
+  <!-- Filters -->
+  <div class="row mb-3">
+    <div class="col">
+      <input type="text" id="search" class="form-control" placeholder="Search">
+    </div>
+    <div class="col">
+      <input type="text" id="category" class="form-control" placeholder="Category">
+    </div>
+    <div class="col">
+      <input type="number" id="minPrice" class="form-control" placeholder="Min Price">
+    </div>
+    <div class="col">
+      <input type="number" id="maxPrice" class="form-control" placeholder="Max Price">
+    </div>
+    <div class="col">
+      <button id="reset" class="btn btn-danger w-100">Reset</button>
+    </div>
+  </div>
+
+  <!-- Products -->
+  <div id="products" class="row"></div>
+
+</div>
+
+<script>
+const API_URL = "http://127.0.0.1:8000/api/products";
+
+const search = document.getElementById("search");
+const category = document.getElementById("category");
+const minPrice = document.getElementById("minPrice");
+const maxPrice = document.getElementById("maxPrice");
+const productsDiv = document.getElementById("products");
+const reset = document.getElementById("reset");
+
+// Fetch products
+ async function fetchProducts() {
+  const params = new URLSearchParams({
+    search: search.value,
+    category: category.value,
+    minPrice: minPrice.value,
+    maxPrice: maxPrice.value
+  });
+/*  URLSearchParams      stores your query parameters as key-value pairs.
+     .toString()         converts them into a URL-friendly query string. search=&category=&minPrice=&maxPrice=
+*/
+  console.log(params.toString());
+
+    history.replaceState(null, "", "?" + params.toString());  // show insert url into the searchbar
+  const res = await fetch(API_URL + "?" + params.toString()); 
+  // http://127.0.0.1:8000/api/products?search=shoes&category=men&minPrice=10&maxPrice=100
+
+    //console.log(res);
+     //Read API Response
+
+     const data = await res.json();
+  //console.log(data);
+
+  // works for both: paginate OR simple list
+  const products = data.data || data;
+
+  displayProducts(products);
+}
+
+// Display
+function displayProducts(products) {
+  productsDiv.innerHTML = "";
+
+  if (products.length === 0) {
+    productsDiv.innerHTML = "<p>No products found</p>";
+    return;
+  }
+
+  products.forEach(p => {
+    productsDiv.innerHTML += `
+      <div class="col-md-4 mb-3">
+        <div class="card p-3">
+          <h5>${p.product}</h5>
+          <p>Price: $${p.price}</p>
+          <p>Category: ${p.category}</p>
+        </div>
+      </div>
+    `;
+  });
+}
+
+// Events
+search.addEventListener("input", fetchProducts);
+category.addEventListener("input", fetchProducts);
+minPrice.addEventListener("input", fetchProducts);
+maxPrice.addEventListener("input", fetchProducts);
+
+reset.addEventListener("click", () => {
+  search.value = "";
+  category.value = "";
+  minPrice.value = "";
+  maxPrice.value = "";
+  fetchProducts();
+});
+
+// Init
+fetchProducts();
+</script>
+
+</body>
+</html>
